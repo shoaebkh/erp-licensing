@@ -1,0 +1,23 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: erp-licensing-server
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:erp_licensing}
+    username: ${DB_USER:postgres}
+    password: ${DB_PASSWORD:postgres}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+
+licensing:
+  issuer: https://license.yourerp.com
+  kms-key-id: ${AWS_KMS_KEY_ID:alias/erp-license-signing-key}
+  aws-region: ${AWS_REGION:us-east-1}
+  default-token-ttl-days: 7
+  admin-api-token: ${ADMIN_API_TOKEN:change-me-in-production}

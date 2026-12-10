@@ -1,0 +1,16 @@
+erp:
+  license:
+    # ONLINE (phone-home handshake + 7-day buffer) or OFFLINE (air-gapped static JWT)
+    mode: ${ERP_LICENSE_MODE:ONLINE}
+    server-url: https://license.yourerp.com/api/v1/licenses/heartbeat
+    api-key: ${ERP_LICENSE_API_KEY:cust_live_key_12345}
+    primary-domain: ${ERP_PRIMARY_DOMAIN:erp.customercompany.com}
+    # Used when mode=OFFLINE (inject via AWS Secrets Manager)
+    offline-jwt: ${ERP_OFFLINE_LICENSE_JWT:}
+    # Enforce AWS STS Account ID verification (disable only for local developer laptops)
+    verify-aws-account: ${ERP_VERIFY_AWS_ACCOUNT:true}
+    # Your EC P-256 Public Key exported from AWS KMS
+    public-key-pem: |
+      -----BEGIN PUBLIC KEY-----
+      MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE...REPLACE_WITH_YOUR_KMS_PUBLIC_KEY...
+      -----END PUBLIC KEY-----
